@@ -1,38 +1,64 @@
-RESUME_KEYWORDS = [
-    "it support",
-    "service desk",
-    "technical support",
-    "desktop support",
-    "active directory",
-    "servicenow",
-    "azure",
-    "windows",
-    "mac",
-    "jamf",
-    "vpn",
-    "it administrator",
-    "infrastructure support"
-]
-
 import requests
 from bs4 import BeautifulSoup
 
-URL = "https://www.linkedin.com/jobs/search/?keywords=software%20engineer&location=India"
+URL = "https://www.linkedin.com/jobs/search/?keywords=it%20support&location=Germany"
 
 headers = {
     "User-Agent": "Mozilla/5.0"
 }
 
-page = requests.get(URL, headers=headers)
-soup = BeautifulSoup(page.text, "html.parser")
+RESUME_KEYWORDS = [
+    "it support",
+    "service desk",
+    "technical support",
+    "desktop support",
+    "it administrator",
+    "infrastructure",
+    "servicenow",
+    "active directory",
+    "azure",
+    "windows",
+    "mac",
+    "jamf",
+    "vpn",
+]
 
-jobs = soup.find_all("a", class_="base-card__full-link")
+def job_matches_resume(title):
+    title = title.lower()
 
-results = []
+    for keyword in RESUME_KEYWORDS:
+        if keyword in title:
+            return True
 
-for job in jobs[:10]:
-    link = job.get("href")
-    title = job.text.strip()
-    results.append(f"{title}\n{link}\n")
+    return False
 
-print("\n".join(results))
+
+def scrape_jobs():
+
+    page = requests.get(URL, headers=headers)
+
+    soup = BeautifulSoup(page.text, "html.parser")
+
+    jobs = soup.find_all("a", class_="base-card__full-link")
+
+    results = []
+
+    for job in jobs[:30]:
+
+        title = job.text.strip()
+        link = job.get("href")
+
+        if job_matches_resume(title):
+
+            results.append((title, link))
+
+    print("\n===== MATCHING JOBS =====\n")
+
+    for title, link in results:
+        print(title)
+        print(link)
+        print()
+
+
+if __name__ == "__main__":
+    scrape_jobs()
