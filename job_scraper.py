@@ -1,3 +1,19 @@
+RESUME_KEYWORDS = [
+    "it support",
+    "service desk",
+    "technical support",
+    "desktop support",
+    "active directory",
+    "servicenow",
+    "azure",
+    "windows",
+    "mac",
+    "jamf",
+    "vpn",
+    "it administrator",
+    "infrastructure support"
+]
+
 import requests
 from bs4 import BeautifulSoup
 
